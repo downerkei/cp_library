@@ -6,12 +6,12 @@ long long inversion_number(const vector<T>& A) {
     sort(B.begin(), B.end());
     B.erase(unique(B.begin(), B.end()), B.end());
 
-    FenwickTree<T> bit(B.size());
+    FenwickTree<int> bit(B.size());
 
     long long ret = 0;
     for(int i = 0; i < (int)A.size(); i++) {
-        int rank = lower_bound(B.begin(), B.end(), A[i]) - B.begin() + 1;
-        ret += i - bit.sum(rank);
+        int rank = lower_bound(B.begin(), B.end(), A[i]) - B.begin();
+        ret += i - bit.sum(rank + 1);
         bit.add(rank, 1);
     }
     return ret;
